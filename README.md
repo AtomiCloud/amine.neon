@@ -1,8 +1,12 @@
 # amine.neon
 
-Cross-platform mobile app for the AtomiCloud `amine` product.
+Amine is a functional group found in dopamine.
 
-Amine is a frictionless capture app for messy ideas:
+This app helps people get hard dopamine by building the things they actually
+want to build. It reduces the friction of making messy ideas concrete and
+turning them into real plans.
+
+Amine does this by helping users:
 
 - capture by typing or speaking
 - save ideas as notes
