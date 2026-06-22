@@ -29,6 +29,7 @@ Amine does this by helping users:
 
 - See [docs/product-spec.md](docs/product-spec.md).
 - See [docs/implementation-plan.md](docs/implementation-plan.md).
+- See [docs/ui-ux-direction.md](docs/ui-ux-direction.md).
 
 ## Getting started
 
