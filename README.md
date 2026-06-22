@@ -23,6 +23,7 @@ Amine is a frictionless capture app for messy ideas:
 ## Product spec
 
 - See [docs/product-spec.md](docs/product-spec.md).
+- See [docs/implementation-plan.md](docs/implementation-plan.md).
 
 ## Getting started
 
