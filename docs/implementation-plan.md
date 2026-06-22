@@ -20,6 +20,7 @@ Reason:
 - The app needs stable data shapes.
 - The backend needs real UI pressure.
 - Mock functions let us move fast without blocking on LLM and Google setup.
+- AtomiCloud backend first avoids a later Supabase Auth/backend migration.
 
 ## Repo sequence
 
@@ -30,7 +31,10 @@ Reason:
 2. `amine.zinc`
    - Backend/API home.
    - Create next.
-   - For MVP, it can contain Supabase schema, migrations, and edge functions.
+   - Use the AtomiCloud backend stack.
+   - Use .NET API endpoints.
+   - Use Postgres migrations.
+   - Use Logto JWT validation.
 
 3. `amine.argon`
    - Web frontend.
@@ -40,10 +44,12 @@ Reason:
 
 Deliverables:
 
-- Supabase local/project structure.
+- `amine.zinc` repo.
+- .NET API shell.
+- Local Postgres/dev database setup.
 - Database migrations.
-- Row-level security policies.
-- Mock edge functions.
+- Logto JWT validation.
+- Mock API endpoints.
 
 Tables:
 
@@ -53,7 +59,7 @@ Tables:
 - `tasks`
 - `google_tokens`
 
-Functions:
+Endpoints:
 
 - `create-note`
 - `auto-title`
@@ -90,7 +96,7 @@ Behavior:
 
 Deliverables:
 
-- Auth wiring.
+- Logto auth wiring.
 - API client.
 - Create note through backend.
 - List notes from backend.
@@ -163,9 +169,11 @@ Out of scope:
 
 - Create `amine.zinc`.
 - Add backend contracts:
-  - schema
+  - .NET API shell
+  - Logto auth validation
+  - Postgres schema
   - migrations
-  - mock edge functions
+  - mock endpoints
   - README
 
 ## Completion criteria for MVP

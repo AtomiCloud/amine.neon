@@ -35,7 +35,8 @@ capture idea -> save as note -> user presses Break Down -> tasks -> approve -> s
 - First platforms:
   - iOS
   - Android
-- Backend: Supabase
+- Backend: AtomiCloud `amine.zinc`
+- Auth: Logto
 - MVP adapter: Google Calendar
 
 ## Core principles
@@ -199,26 +200,41 @@ open note -> press Break Down -> LLM creates tasks -> user edits -> user accepts
   - duration
 - Google OAuth tokens stay on the backend.
 - The phone should not hold API secrets.
+- Google OAuth is separate from app login.
+- Logto identifies the app user.
+- Google OAuth grants calendar permission.
 
 ## MVP architecture
 
 ```text
 Flutter app
-  -> Supabase Auth
-  -> Supabase Edge Functions
+  -> Logto login
+  -> amine.zinc API
+  -> AtomiCloud Postgres
   -> LLM provider
   -> Google Calendar API
 ```
 
-## Supabase responsibilities
+## Backend responsibilities
 
-- Auth
-- Postgres database
-- Edge function for auto-title
-- Edge function for smart merge
-- Edge function for breakdown
-- Edge function for Google Calendar sync
+- Validate Logto JWTs.
+- Use the Logto `sub` claim as the user identity.
+- Store product data in Postgres.
+- Run auto-title.
+- Run smart merge.
+- Run breakdown.
+- Sync accepted tasks to Google Calendar.
 - Secret storage
+
+## Auth model
+
+- Logto is the app identity provider.
+- `amine.neon` signs in with Logto.
+- `amine.neon` sends the Logto access token to `amine.zinc`.
+- `amine.zinc` validates the JWT.
+- `amine.zinc` stores user-owned rows by Logto user id.
+- Google OAuth is only for calendar access.
+- Google refresh tokens stay server-side.
 
 ## Secrets
 
@@ -232,7 +248,7 @@ Flutter app
 ### folders
 
 - `id`
-- `user_id`
+- `user_id` from Logto `sub`
 - `name`
 - `created_at`
 - `updated_at`
@@ -507,7 +523,7 @@ Expected JSON:
 Included:
 
 - Flutter mobile app shell
-- Auth
+- Logto auth
 - Notes index
 - Folders
 - Default `scratch` folder

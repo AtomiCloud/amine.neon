@@ -17,7 +17,8 @@ Amine is a frictionless capture app for messy ideas:
 
 - Flutter / Dart
 - iOS and Android first
-- Supabase backend planned
+- AtomiCloud `amine.zinc` backend planned
+- Logto auth planned
 - Google Calendar adapter planned
 
 ## Product spec
